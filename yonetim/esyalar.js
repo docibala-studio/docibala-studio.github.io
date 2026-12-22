@@ -66,10 +66,12 @@ const ITEMS = [["b1","Avcı Yayı","Altın yaylar"],
 ["ub19","Yeşim Rüzgârı","Ultra yaylar"],
 ["ub20","Kiraz Çiçeği","Ultra yaylar"],
 ["ub21","Kozmik Yay","Ultra yaylar"],
+["ub22","Doci Yayı","Ultra yaylar"],
 ["u1","Gül Elfi","Ultra kıyafetler"],
 ["u2","Altın Kraliçe","Ultra kıyafetler"],
 ["u3","Orman Lordu","Ultra kıyafetler"],
 ["u4","Ork Savaş Reisi","Ultra kıyafetler"],
 ["u5","Buz Kurdu","Ultra kıyafetler"],
 ["u6","Hidra Zırhı","Ultra kıyafetler"],
-["u7","Kızıl Ejder Zırhı","Ultra kıyafetler"]];
+["u7","Kızıl Ejder Zırhı","Ultra kıyafetler"],
+["u8","Doci Şahini","Ultra kıyafetler"]];
