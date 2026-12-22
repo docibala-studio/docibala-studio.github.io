@@ -73,4 +73,5 @@ const ITEMS = [["b1","Avcı Yayı","Altın yaylar"],
 ["u4","Ork Savaş Reisi","Ultra kıyafetler"],
 ["u5","Buz Kurdu","Ultra kıyafetler"],
 ["u6","Hidra Zırhı","Ultra kıyafetler"],
-["u7","Kızıl Ejder Zırhı","Ultra kıyafetler"]];
+["u7","Kızıl Ejder Zırhı","Ultra kıyafetler"],
+["u8","Doci Şahini","Ultra kıyafetler"]];
