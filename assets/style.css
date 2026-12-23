@@ -43,6 +43,7 @@ h3{font-size:19px;margin:28px 0 6px;color:var(--text)}
 .game{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center;background:linear-gradient(180deg,#8fd0f3 0%,#cfeefc 100%);color:#13202b;border-radius:24px;padding:32px;margin:40px 0}
 .game img{width:100%;max-width:250px;height:auto;justify-self:center;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
 .game h2{color:#7a2a12;margin-top:0;font-size:30px}
+.game h2.game-logo{margin:0 0 8px}.game h2.game-logo img{width:100%;max-width:340px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
 .game ul{padding-left:20px}
 .game .soon{display:inline-block;background:#13202b;color:#fff;border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px}
 .game a{color:#7a2a12}

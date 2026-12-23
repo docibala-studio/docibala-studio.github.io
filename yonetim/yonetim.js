@@ -1,5 +1,5 @@
 'use strict';
-// Yehti hediye yönetimi. Güvenlik bu sayfada değil Firebase'de: hediyeyi sadece "admins" koleksiyonunda
+// Doci hediye yönetimi. Güvenlik bu sayfada değil Firebase'de: hediyeyi sadece "admins" koleksiyonunda
 // kimliği olan hesap oluşturabilir (oyun reposu: firebase/firestore.rules). Aşağıdaki anahtar gizli değildir,
 // Firebase web anahtarları herkese açık olacak şekilde tasarlanmıştır.
 const FIREBASE = { apiKey: 'AIzaSyDnB9cHZTt74ym7KACgO3MhuTT8DRfzBbE', projectId: 'yehti-the-archer' };
