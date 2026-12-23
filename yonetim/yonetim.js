@@ -134,6 +134,107 @@ async function loadHistory() {
   if (!box.children.length) box.textContent = 'Henüz hediye göndermedin.';
 }
 
+// ---- oyuncular ----
+// users/{uid} belgelerinden yalnızca level ve updated alanları istenir; oyuncunun kaydı (save) sayfaya hiç inmez.
+// "updated" oyun her kayıt yaptığında yenilenir (bölüm sonu, alışveriş, uygulamadan çıkış), yani son oynama zamanıdır.
+const PAGE = 50, NOW_MIN = 10;
+let cursor = null, detailed = true, loadNo = 0;
+
+const query = async q => (await post(`${API}${DOCS}:runQuery`, { structuredQuery: q }, await auth())).filter(r => r.document).map(r => r.document);
+async function count(collectionId, since) {
+  const structuredQuery = { from: [{ collectionId }] };
+  if (since) structuredQuery.where = { fieldFilter: { field: { fieldPath: 'updated' }, op: 'GREATER_THAN_OR_EQUAL', value: { timestampValue: since.toISOString() } } };
+  const r = await post(`${API}${DOCS}:runAggregationQuery`, { structuredAggregationQuery: { structuredQuery, aggregations: [{ alias: 'n', count: {} }] } }, await auth());
+  return +r[0].result.aggregateFields.n.integerValue;
+}
+
+const lastPart = d => d.name.split('/').pop();
+async function namesOf(uids) {
+  const out = {};
+  const parts = [];
+  for (let i = 0; i < uids.length; i += 25) parts.push(uids.slice(i, i + 25)); // Firestore IN en çok 30 değer alır
+  await Promise.all(parts.map(async p => {
+    const docs = await query({ from: [{ collectionId: 'usernames' }], where: { fieldFilter: { field: { fieldPath: 'uid' }, op: 'IN', value: { arrayValue: { values: p.map(str) } } } } });
+    for (const d of docs) out[d.fields.uid.stringValue] = d.fields.name.stringValue;
+  }));
+  return out;
+}
+
+function ago(t) {
+  const m = Math.floor((Date.now() - new Date(t)) / 6e4);
+  if (m < NOW_MIN) return 'Şu an oyunda';
+  if (m < 60) return m + ' dakika önce oynadı';
+  if (m < 1440) return Math.floor(m / 60) + ' saat önce oynadı';
+  return new Date(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' tarihinde oynadı';
+}
+
+async function playerPage() {
+  if (detailed) {
+    const docs = await query({ from: [{ collectionId: 'users' }], select: { fields: [{ fieldPath: 'level' }, { fieldPath: 'updated' }] },
+      orderBy: [{ field: { fieldPath: 'updated' }, direction: 'DESCENDING' }, { field: { fieldPath: '__name__' }, direction: 'DESCENDING' }],
+      limit: PAGE, ...(cursor && { startAt: { values: cursor, before: false } }) });
+    const names = await namesOf(docs.map(lastPart));
+    const next = docs.length === PAGE ? [docs.at(-1).fields.updated, { referenceValue: docs.at(-1).name }] : null;
+    return { next, rows: docs.map(d => ({ name: names[lastPart(d)], info: `Bölüm ${num(d.fields.level.integerValue)} · ${ago(d.fields.updated.timestampValue)}` })) };
+  }
+  const docs = await query({ from: [{ collectionId: 'usernames' }], orderBy: [{ field: { fieldPath: '__name__' }, direction: 'ASCENDING' }],
+    limit: PAGE, ...(cursor && { startAt: { values: cursor, before: false } }) });
+  return { next: docs.length === PAGE ? [{ referenceValue: docs.at(-1).name }] : null, rows: docs.map(d => ({ name: d.fields.name.stringValue, info: '' })) };
+}
+
+function drawPlayers({ rows, next }) {
+  for (const p of rows) {
+    const row = document.createElement('div'), info = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
+    row.className = 'row'; b.textContent = p.name || 'İsimsiz oyuncu'; s.textContent = p.info;
+    info.append(b, s); row.append(info);
+    if (p.name) {
+      const g = document.createElement('button');
+      g.type = 'button'; g.textContent = 'Hediye'; g.setAttribute('aria-label', p.name + ' isimli oyuncuya hediye gönder');
+      g.onclick = () => {
+        document.querySelector('input[name=who][value=one]').checked = true; showWho();
+        $('name').value = p.name; $('gift').scrollIntoView(); $('altin').focus({ preventScroll: true });
+      };
+      row.append(g);
+    }
+    $('players').append(row);
+  }
+  cursor = next; $('more').hidden = !next;
+}
+
+async function loadPlayers() {
+  const no = ++loadNo;
+  let stats;
+  cursor = null; detailed = true;
+  const day = new Date(); day.setHours(0, 0, 0, 0);
+  try {
+    const [total, now, today] = await Promise.all([count('users'), count('users', new Date(Date.now() - NOW_MIN * 6e4)), count('users', day)]);
+    stats = [['Toplam oyuncu', total], ['Şu an oyunda', now], ['Bugün oynayan', today]];
+  } catch (e) {
+    if (e.status !== 403) throw e;
+    detailed = false; // yönetici kuralı henüz yayınlanmadı: yalnızca isimler okunabiliyor
+    stats = [['İsim alan oyuncu', await count('usernames')]];
+  }
+  const first = await playerPage();
+  if (no !== loadNo) return; // bu sırada yeniden "Yenile"ye basıldı
+  $('stats').replaceChildren(...stats.map(([k, v]) => {
+    const d = document.createElement('div'), t = document.createElement('dt'), n = document.createElement('dd');
+    t.textContent = k; n.textContent = num(v); d.append(t, n); return d;
+  }));
+  $('playersNote').textContent = detailed ? `"Şu an oyunda", son ${NOW_MIN} dakika içinde oynayanlardır.`
+    : 'Şu an kaç kişinin oynadığını görmek için Firebase kurallarının güncellenmesi gerekiyor.';
+  $('playersNote').hidden = false;
+  $('players').replaceChildren(); drawPlayers(first);
+  if (!first.rows.length) $('players').textContent = 'Henüz oyuncu yok.';
+}
+
+async function runPlayers(btn, fn) {
+  btn.disabled = true; say('playersMsg', '');
+  try { await fn(); } catch (e) { say('playersMsg', errText(e)); }
+  btn.disabled = false;
+}
+$('refresh').onclick = () => runPlayers($('refresh'), loadPlayers);
+$('more').onclick = () => runPlayers($('more'), async () => { const no = loadNo, p = await playerPage(); if (no === loadNo) drawPlayers(p); });
+
 function drawChips() {
   $('chips').replaceChildren(...picked.map(id => {
     const b = document.createElement('button');
@@ -169,6 +270,7 @@ $('login').onsubmit = async ev => {
     await login($('pw').value);
     await loadHistory();
     $('pw').value = ''; $('login').hidden = true; $('panel').hidden = false; say('loginMsg', '');
+    runPlayers($('refresh'), loadPlayers);
   } catch (e) { session = null; say('loginMsg', errText(e)); }
   btn.disabled = false;
 };

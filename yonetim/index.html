@@ -12,7 +12,7 @@
 </head>
 <body>
 <main>
-<h1>Yehti hediye gönder</h1>
+<h1>Yehti yönetim</h1>
 
 <form id="login" class="card">
 <input type="text" name="username" autocomplete="username" value="yonetim@docibala.com" hidden>
@@ -23,7 +23,17 @@
 </form>
 
 <div id="panel" hidden>
+<section class="card">
+<div class="head"><h2>Oyuncular</h2><button id="refresh" type="button">Yenile</button></div>
+<dl id="stats"></dl>
+<p id="playersNote" class="hint" hidden></p>
+<div id="players"></div>
+<button id="more" type="button" hidden>Daha fazla göster</button>
+<p id="playersMsg" class="msg" role="alert"></p>
+</section>
+
 <form id="gift" class="card">
+<h2>Hediye gönder</h2>
 <fieldset>
 <legend>Kime?</legend>
 <label class="opt"><input type="radio" name="who" value="one" checked> Bir oyuncuya</label>
