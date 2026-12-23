@@ -51,7 +51,8 @@
 <tr><th>Type</th><th>Examples</th><th>Source</th><th>Required?</th></tr>
 <tr><td>Account data</td><td>A random guest account ID created by Firebase Authentication when you first play. If we later offer Sign in with Apple or Google and you use it: that service’s user ID and, if you allow it, your email address (Apple lets you hide it).</td><td>Firebase, Apple / Google</td><td>The guest ID is needed to save your progress online</td></tr>
 <tr><td>Player name</td><td>The name you choose. Other players can see it.</td><td>You</td><td>Yes, to play</td></tr>
-<tr><td>Game data</td><td>Level, Gold, Premium Shards, items, upgrades, daily rewards and tasks, event progress, settings</td><td>The Game</td><td>Yes</td></tr>
+<tr><td>Year of birth</td><td>The year you enter when you first start the Game. We use it only to check that you are 13 or older and to set ads by age (no personalised ads under 18). It is stored in your game save; we do not ask for your full date of birth.</td><td>You</td><td>Yes, to play</td></tr>
+<tr><td>Game data</td><td>Level, Gold, Platinum, items, upgrades, daily rewards and tasks, event progress, settings</td><td>The Game</td><td>Yes</td></tr>
 <tr><td>Purchase data</td><td>Product, date, store transaction ID, country, currency. We never see your card details; the App Store (or Google Play) takes the payment.</td><td>App Store / Google Play</td><td>Only if you buy something</td></tr>
 <tr><td>Advertising data</td><td>Advertising identifier (IDFA/AAID, only with your permission), ads watched and rewards given, approximate country from your IP address</td><td>Google AdMob</td><td>Only if you choose to watch a rewarded ad</td></tr>
 <tr><td>Usage and device data</td><td>Game events (for example level started, won or lost, ad reward), device model, operating system, language, app version, a Firebase app-instance ID, IP address</td><td>Your device, Firebase Analytics</td><td>Yes (analytics respects your consent choice where the law requires it)</td></tr>
@@ -64,6 +65,8 @@
 <tr><th>Purpose</th><th>Data</th><th>Legal basis</th></tr>
 <tr><td>Run the Game, save your progress and restore it</td><td>Account, game, device</td><td>Performance of a contract</td></tr>
 <tr><td>Keep player names unique and show them</td><td>Player name</td><td>Performance of a contract</td></tr>
+<tr><td>Check your age and set ads by age</td><td>Year of birth</td><td>Legal obligation; performance of a contract</td></tr>
+<tr><td>Support and sending gifts: we can see your player name, level and last play time</td><td>Player name, game data</td><td>Performance of a contract; legitimate interest</td></tr>
 <tr><td>Verify purchases, deliver items, handle refunds and accounting</td><td>Purchase</td><td>Contract; legal obligation</td></tr>
 <tr><td>Show rewarded ads and give the reward</td><td>Advertising, device</td><td>Contract; legitimate interest</td></tr>
 <tr><td>Show personalised ads</td><td>Advertising identifier</td><td>Consent (you can withdraw it at any time)</td></tr>
@@ -92,7 +95,7 @@
 <p>Service providers process data on our behalf and under our instructions, under their own data processing terms. If the Game is transferred to another owner, your data passes on with the same protection and we will tell you beforehand.</p>
 
 <h2 id="transfer">5. International transfers</h2>
-<p>We are based in Türkiye. Our providers’ servers may be in the EU, the US and other countries. Transfers from the EU, EEA and UK rely on the European Commission’s Standard Contractual Clauses or the EU-US Data Privacy Framework. Transfers from Türkiye rely on the standard contracts under KVKK Article 9. Write to us for a copy of these safeguards.</p>
+<p>We are based in Türkiye. Our providers’ servers may be in the EU, the US and other countries. Transfers from the EU, EEA and UK rely on the European Commission’s Standard Contractual Clauses or the EU-US Data Privacy Framework. Transfers from Türkiye are made in line with KVKK Article 9. Write to us for more information about these safeguards.</p>
 
 <h2 id="ads">6. Ads, tracking and consent</h2>
 <p>The Game only has rewarded ads that you choose to watch; we never force you to watch an ad. In the EU, EEA, UK and Switzerland, Google’s consent form asks for your permission for personalised ads when you first open the Game. If you say no, you see non-personalised ads and still get the same rewards. On iOS, Apple’s App Tracking Transparency prompt also asks you. If you do not allow tracking, your advertising identifier is not shared. You can change your choice at any time with the <strong>Privacy options</strong> button in the Game’s settings, and reset or turn off your advertising identifier in your device settings.</p>
@@ -107,10 +110,10 @@
 </table></div>
 
 <h2 id="delete">8. Deleting your account and data</h2>
-<p>In the Game, go to <strong>Settings &gt; Delete my account and data</strong>. You can also ask by email; see <a href="/support/#delete">how to request deletion</a>. Deletion permanently removes your progress, Gold, Premium Shards, items, player name and account data. Deleted purchases cannot be restored. Purchase records we must keep by law are kept for the period in section 7.</p>
+<p>In the Game, go to <strong>Settings &gt; Delete my account and data</strong>. You can also ask by email; see <a href="/support/#delete">how to request deletion</a>. Deletion permanently removes your progress, Gold, Platinum, items, player name and account data. Deleted purchases cannot be restored. Purchase records we must keep by law are kept for the period in section 7.</p>
 
 <h2 id="kids">9. Children</h2>
-<p>The Game is for players aged 13 and over. We do not knowingly collect data from children under 13. If we learn that we have, we delete the account and data. In some EU countries the age of digital consent is higher than 13; players under that age are not shown personalised ads. Parents can write to <a href="mailto:support@docibala.com">support@docibala.com</a>.</p>
+<p>The Game is for players aged 13 and over. We do not knowingly collect data from children under 13. If we learn that we have, we delete the account and data. In some EU countries the age of digital consent is higher than 13; players under that age are not shown personalised ads. We ask for your year of birth when you first start the Game: players under 13 cannot play, and players under 18 never see personalised ads. Parents can write to <a href="mailto:support@docibala.com">support@docibala.com</a>.</p>
 
 <h2 id="security">10. Security</h2>
 <p>Data is sent over encrypted connections and stored by Google Firebase with access limited by security rules; we have no servers of our own. We collect only what we need. No system is 100% secure. If a data breach happens, we will notify the relevant authority and, where required, you, within the time the law sets.</p>
