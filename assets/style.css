@@ -12,6 +12,14 @@ header.top{border-bottom:1px solid var(--line);background:rgba(13,11,8,.92);posi
 nav a{color:var(--text);text-decoration:none;font-size:15px;margin-left:16px;opacity:.85}
 nav a:hover,nav a[aria-current]{opacity:1;color:var(--gold2)}
 nav a.lang{border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+.langsel{position:relative;margin-left:16px;font-size:15px}
+.langsel summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:3px 12px;opacity:.9}
+.langsel summary::-webkit-details-marker{display:none}
+.langsel[open] summary{border-color:var(--gold)}
+.langsel ul{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:170px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:10}
+.langsel li a{display:block;margin:0;padding:6px 10px;border-radius:8px}
+.langsel li a:hover,.langsel li a[aria-current]{background:rgba(232,184,90,.15);color:var(--gold2)}
 .hero{position:relative;overflow:hidden;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;align-items:center;justify-content:center;text-align:center;
  background:radial-gradient(ellipse at 50% 115%,rgba(255,150,60,.35) 0%,rgba(120,50,20,.15) 35%,transparent 60%),linear-gradient(180deg,#05040f 0%,#100b26 45%,#24143a 80%,#3a1c2e 100%)}
 #sky{position:absolute;inset:0;width:100%;height:100%}
