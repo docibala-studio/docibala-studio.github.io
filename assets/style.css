@@ -59,6 +59,8 @@ h3{font-size:19px;margin:28px 0 6px;color:var(--text)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .card h3{margin-top:0;color:var(--gold2)}
 .card p{margin:0;color:var(--muted)}
+.card ul.links{list-style:none;margin:10px 0 0;padding:0}
+h2[id]{scroll-margin-top:84px}
 main.doc{max-width:780px;margin:0 auto;padding:40px 20px 60px}
 .meta{color:var(--muted);font-size:15px}
 .note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 18px;margin:18px 0}
