@@ -37,14 +37,19 @@
 <div class="hero-inner">
 <div class="logo-wrap"><img class="logo" src="/assets/logo-clear.webp" alt="Docibala Studio 标志" width="900" height="900"></div>
 <p class="tag">Docibala Studio 是一家来自土耳其的小型独立工作室，制作手机游戏和应用。</p>
+<p class="hero-cta"><a class="btn" href="#games">我们的游戏</a></p>
 </div>
 <div class="hills" aria-hidden="true"></div>
 </section>
 <main class="wrap">
-<section class="game" id="doci">
-<img src="/assets/doci.webp" alt="年轻的弓箭手 Doci" width="457" height="1015">
-<div>
-<h2 class="game-logo"><img src="/assets/doci-logo.webp" alt="Doci Sky Archer" width="720" height="460"></h2>
+<section class="games" id="games" aria-roledescription="carousel" aria-labelledby="games-h">
+<div class="games-head"><h2 id="games-h">我们的游戏</h2>
+<div class="ctrl" hidden><button type="button" class="cbtn prev" aria-label="上一个游戏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn pause" aria-label="暂停" data-pause="暂停" data-play="播放"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><button type="button" class="cbtn next" aria-label="下一个游戏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="slides" aria-live="off">
+<article class="slide s-doci" id="doci" role="group" aria-label="Doci Sky Archer">
+<div class="art"><img loading="lazy" src="/assets/doci.webp" alt="年轻的弓箭手 Doci" width="457" height="1015"></div>
+<div class="info">
+<h3 class="game-logo"><img src="/assets/doci-logo.webp" alt="Doci Sky Archer" width="720" height="460"></h3>
 <p>帮助勇敢的年轻弓箭手 Doci 射破飞向天空的气球。闯过数百个关卡，每五关击败一个新的首领，赚取金币，收集更好的弓和服装。</p>
 <ul>
 <li>单指操作，简单易上手</li>
@@ -53,16 +58,26 @@
 <li>游戏界面暂不提供中文，可选择英语等语言</li>
 </ul>
 <p><span class="soon">即将登陆 App Store</span></p>
+<p class="actions"><a class="btn ghost sm" href="/zh/privacy/">隐私政策</a><a class="btn ghost sm" href="/zh/terms/">使用条款</a><a class="btn ghost sm" href="/zh/support/#faq">支持</a></p>
 </div>
+</article>
+<article class="slide s-fluff" id="fluffonia" role="group" aria-label="Fluffonia">
+<div class="art"><img loading="lazy" src="/assets/fluffonia-scene.webp" alt="" width="760" height="760"></div>
+<div class="info">
+<h3 class="game-logo"><img loading="lazy" src="/assets/fluffonia-logo.webp" alt="Fluffonia" width="600" height="384"></h3>
+<p>免费方块拼图，没有广告，也没有购买项目。把方块拖到棋盘上，填满横行和竖列，打败毛茸茸的首领。</p>
+<p><span class="soon">即将登陆 App Store</span></p>
+<p class="actions"><a class="btn ghost sm" href="/block-puzzle/privacy/">隐私政策</a><a class="btn ghost sm" href="/block-puzzle/terms/">使用条款</a><a class="btn ghost sm" href="/zh/support/#block-puzzle">支持</a></p>
+</div>
+</article>
+</div>
+<div class="dots" hidden><button type="button" class="dot" aria-label="Doci Sky Archer"></button><button type="button" class="dot" aria-label="Fluffonia"></button></div>
 </section>
-<section class="cards">
-<div class="card"><h3>Doci Sky Archer</h3><ul class="links"><li><a href="/zh/privacy/">隐私政策</a></li><li><a href="/zh/terms/">使用条款</a></li><li><a href="/zh/support/#faq">支持</a></li></ul></div>
-<div class="card"><h3>Fluffonia</h3><p>免费方块拼图，没有广告，也没有购买项目。即将推出。</p><ul class="links"><li><a href="/block-puzzle/privacy/">隐私政策</a></li><li><a href="/block-puzzle/terms/">使用条款</a></li><li><a href="/zh/support/#block-puzzle">支持</a></li></ul></div>
-<div class="card"><h3>联系我们</h3><p><a href="mailto:support@docibala.com">support@docibala.com</a></p></div>
-</section>
+<section class="contact"><h2>联系我们</h2><p><a class="btn" href="mailto:support@docibala.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>support@docibala.com</span></a></p></section>
 </main>
 
 <script src="/assets/hero.js" defer></script>
-<footer><div class="wrap"><p class="flinks"><strong>Doci Sky Archer</strong> · <a href="/zh/privacy/">隐私政策</a> · <a href="/zh/terms/">使用条款</a> · <a href="/zh/support/#faq">支持</a></p><p class="flinks"><strong>Fluffonia</strong> · <a href="/block-puzzle/privacy/">隐私政策</a> · <a href="/block-puzzle/terms/">使用条款</a> · <a href="/zh/support/#block-puzzle">支持</a></p><p class="flinks"><a href="/zh/cookies/">Cookie 政策</a></p><p>© 2026 Docibala Studio · Türkiye · <a href="mailto:support@docibala.com">support@docibala.com</a></p></div></footer>
+<script src="/assets/games.js" defer></script>
+<footer><div class="wrap"><p class="flinks"><strong>Doci Sky Archer</strong> · <a href="/zh/privacy/">隐私政策</a> · <a href="/zh/terms/">使用条款</a> · <a href="/zh/support/#faq">支持</a></p><p class="flinks"><strong>Fluffonia</strong> · <a href="/block-puzzle/privacy/">隐私政策</a> · <a href="/block-puzzle/terms/">使用条款</a> · <a href="/zh/support/#block-puzzle">支持</a></p><p class="flinks"><strong>网站</strong> · <a href="/zh/cookies/">Cookie 政策</a></p><p>© 2026 Docibala Studio · Türkiye · <a href="mailto:support@docibala.com">support@docibala.com</a></p></div></footer>
 </body>
 </html>

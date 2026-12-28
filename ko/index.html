@@ -37,14 +37,19 @@
 <div class="hero-inner">
 <div class="logo-wrap"><img class="logo" src="/assets/logo-clear.webp" alt="Docibala Studio 로고" width="900" height="900"></div>
 <p class="tag">Docibala Studio는 튀르키예의 작은 독립 스튜디오로, 모바일 게임과 앱을 만듭니다.</p>
+<p class="hero-cta"><a class="btn" href="#games">우리의 게임</a></p>
 </div>
 <div class="hills" aria-hidden="true"></div>
 </section>
 <main class="wrap">
-<section class="game" id="doci">
-<img src="/assets/doci.webp" alt="젊은 궁수 Doci" width="457" height="1015">
-<div>
-<h2 class="game-logo"><img src="/assets/doci-logo.webp" alt="Doci Sky Archer" width="720" height="460"></h2>
+<section class="games" id="games" aria-roledescription="carousel" aria-labelledby="games-h">
+<div class="games-head"><h2 id="games-h">우리의 게임</h2>
+<div class="ctrl" hidden><button type="button" class="cbtn prev" aria-label="이전 게임"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn pause" aria-label="일시정지" data-pause="일시정지" data-play="재생"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><button type="button" class="cbtn next" aria-label="다음 게임"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="slides" aria-live="off">
+<article class="slide s-doci" id="doci" role="group" aria-label="Doci Sky Archer">
+<div class="art"><img loading="lazy" src="/assets/doci.webp" alt="젊은 궁수 Doci" width="457" height="1015"></div>
+<div class="info">
+<h3 class="game-logo"><img src="/assets/doci-logo.webp" alt="Doci Sky Archer" width="720" height="460"></h3>
 <p>용감한 젊은 궁수 Doci와 함께 하늘로 떠오르는 풍선을 터뜨리세요. 수백 개의 스테이지를 넘고, 다섯 스테이지마다 나타나는 새로운 보스를 물리치고, 골드를 모아 더 좋은 활과 의상을 모으세요.</p>
 <ul>
 <li>손가락 하나로 하는 쉬운 조작</li>
@@ -52,16 +57,26 @@
 <li>무료 플레이, 광고 없음, 선택적 인앱 구매</li>
 </ul>
 <p><span class="soon">App Store 출시 예정</span></p>
+<p class="actions"><a class="btn ghost sm" href="/ko/privacy/">개인정보 처리방침</a><a class="btn ghost sm" href="/ko/terms/">이용약관</a><a class="btn ghost sm" href="/ko/support/#faq">고객지원</a></p>
 </div>
+</article>
+<article class="slide s-fluff" id="fluffonia" role="group" aria-label="Fluffonia">
+<div class="art"><img loading="lazy" src="/assets/fluffonia-scene.webp" alt="" width="760" height="760"></div>
+<div class="info">
+<h3 class="game-logo"><img loading="lazy" src="/assets/fluffonia-logo.webp" alt="Fluffonia" width="600" height="384"></h3>
+<p>광고와 구매가 없는 무료 블록 퍼즐. 블록을 판 위로 끌어 놓고, 가로줄과 세로줄을 채우고, 복슬복슬한 보스를 물리치세요.</p>
+<p><span class="soon">App Store 출시 예정</span></p>
+<p class="actions"><a class="btn ghost sm" href="/ko/block-puzzle/privacy/">개인정보 처리방침</a><a class="btn ghost sm" href="/ko/block-puzzle/terms/">이용약관</a><a class="btn ghost sm" href="/ko/support/#block-puzzle">고객지원</a></p>
+</div>
+</article>
+</div>
+<div class="dots" hidden><button type="button" class="dot" aria-label="Doci Sky Archer"></button><button type="button" class="dot" aria-label="Fluffonia"></button></div>
 </section>
-<section class="cards">
-<div class="card"><h3>Doci Sky Archer</h3><ul class="links"><li><a href="/ko/privacy/">개인정보 처리방침</a></li><li><a href="/ko/terms/">이용약관</a></li><li><a href="/ko/support/#faq">고객지원</a></li></ul></div>
-<div class="card"><h3>Fluffonia</h3><p>광고와 구매가 없는 무료 블록 퍼즐. 곧 공개됩니다.</p><ul class="links"><li><a href="/ko/block-puzzle/privacy/">개인정보 처리방침</a></li><li><a href="/ko/block-puzzle/terms/">이용약관</a></li><li><a href="/ko/support/#block-puzzle">고객지원</a></li></ul></div>
-<div class="card"><h3>연락처</h3><p><a href="mailto:support@docibala.com">support@docibala.com</a></p></div>
-</section>
+<section class="contact"><h2>연락처</h2><p><a class="btn" href="mailto:support@docibala.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>support@docibala.com</span></a></p></section>
 </main>
 
 <script src="/assets/hero.js" defer></script>
-<footer><div class="wrap"><p class="flinks"><strong>Doci Sky Archer</strong> · <a href="/ko/privacy/">개인정보 처리방침</a> · <a href="/ko/terms/">이용약관</a> · <a href="/ko/support/#faq">고객지원</a></p><p class="flinks"><strong>Fluffonia</strong> · <a href="/ko/block-puzzle/privacy/">개인정보 처리방침</a> · <a href="/ko/block-puzzle/terms/">이용약관</a> · <a href="/ko/support/#block-puzzle">고객지원</a></p><p class="flinks"><a href="/ko/cookies/">쿠키 정책</a></p><p>© 2026 Docibala Studio · Türkiye · <a href="mailto:support@docibala.com">support@docibala.com</a></p></div></footer>
+<script src="/assets/games.js" defer></script>
+<footer><div class="wrap"><p class="flinks"><strong>Doci Sky Archer</strong> · <a href="/ko/privacy/">개인정보 처리방침</a> · <a href="/ko/terms/">이용약관</a> · <a href="/ko/support/#faq">고객지원</a></p><p class="flinks"><strong>Fluffonia</strong> · <a href="/ko/block-puzzle/privacy/">개인정보 처리방침</a> · <a href="/ko/block-puzzle/terms/">이용약관</a> · <a href="/ko/support/#block-puzzle">고객지원</a></p><p class="flinks"><strong>웹사이트</strong> · <a href="/ko/cookies/">쿠키 정책</a></p><p>© 2026 Docibala Studio · Türkiye · <a href="mailto:support@docibala.com">support@docibala.com</a></p></div></footer>
 </body>
 </html>

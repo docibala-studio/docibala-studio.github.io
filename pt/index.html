@@ -37,14 +37,19 @@
 <div class="hero-inner">
 <div class="logo-wrap"><img class="logo" src="/assets/logo-clear.webp" alt="Logotipo da Docibala Studio" width="900" height="900"></div>
 <p class="tag">A Docibala Studio é um pequeno estúdio independente da Türkiye que cria jogos e apps para celular.</p>
+<p class="hero-cta"><a class="btn" href="#games">Nossos jogos</a></p>
 </div>
 <div class="hills" aria-hidden="true"></div>
 </section>
 <main class="wrap">
-<section class="game" id="doci">
-<img src="/assets/doci.webp" alt="Doci, o jovem arqueiro" width="457" height="1015">
-<div>
-<h2 class="game-logo"><img src="/assets/doci-logo.webp" alt="Doci Sky Archer" width="720" height="460"></h2>
+<section class="games" id="games" aria-roledescription="carousel" aria-labelledby="games-h">
+<div class="games-head"><h2 id="games-h">Nossos jogos</h2>
+<div class="ctrl" hidden><button type="button" class="cbtn prev" aria-label="Jogo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn pause" aria-label="Pausar" data-pause="Pausar" data-play="Reproduzir"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><button type="button" class="cbtn next" aria-label="Próximo jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="slides" aria-live="off">
+<article class="slide s-doci" id="doci" role="group" aria-label="Doci Sky Archer">
+<div class="art"><img loading="lazy" src="/assets/doci.webp" alt="Doci, o jovem arqueiro" width="457" height="1015"></div>
+<div class="info">
+<h3 class="game-logo"><img src="/assets/doci-logo.webp" alt="Doci Sky Archer" width="720" height="460"></h3>
 <p>Ajude Doci, um jovem arqueiro corajoso, a estourar os balões que sobem para o céu. Passe por centenas de fases, derrote um novo boss a cada cinco fases, ganhe Ouro e colecione arcos e trajes melhores.</p>
 <ul>
 <li>Controles simples com um dedo</li>
@@ -52,16 +57,26 @@
 <li>Grátis, sem anúncios, com compras opcionais no app</li>
 </ul>
 <p><span class="soon">Em breve na App Store</span></p>
+<p class="actions"><a class="btn ghost sm" href="/pt/privacy/">Política de Privacidade</a><a class="btn ghost sm" href="/pt/terms/">Termos de Uso</a><a class="btn ghost sm" href="/pt/support/#faq">Suporte</a></p>
 </div>
+</article>
+<article class="slide s-fluff" id="fluffonia" role="group" aria-label="Fluffonia">
+<div class="art"><img loading="lazy" src="/assets/fluffonia-scene.webp" alt="" width="760" height="760"></div>
+<div class="info">
+<h3 class="game-logo"><img loading="lazy" src="/assets/fluffonia-logo.webp" alt="Fluffonia" width="600" height="384"></h3>
+<p>Um quebra-cabeça de blocos grátis, sem anúncios e sem compras. Arraste os blocos para o tabuleiro, complete linhas e colunas e vença os chefões fofinhos.</p>
+<p><span class="soon">Em breve na App Store</span></p>
+<p class="actions"><a class="btn ghost sm" href="/pt/block-puzzle/privacy/">Política de Privacidade</a><a class="btn ghost sm" href="/pt/block-puzzle/terms/">Termos de Uso</a><a class="btn ghost sm" href="/pt/support/#block-puzzle">Suporte</a></p>
+</div>
+</article>
+</div>
+<div class="dots" hidden><button type="button" class="dot" aria-label="Doci Sky Archer"></button><button type="button" class="dot" aria-label="Fluffonia"></button></div>
 </section>
-<section class="cards">
-<div class="card"><h3>Doci Sky Archer</h3><ul class="links"><li><a href="/pt/privacy/">Política de Privacidade</a></li><li><a href="/pt/terms/">Termos de Uso</a></li><li><a href="/pt/support/#faq">Suporte</a></li></ul></div>
-<div class="card"><h3>Fluffonia</h3><p>Um quebra-cabeça de blocos grátis, sem anúncios e sem compras. Em breve.</p><ul class="links"><li><a href="/pt/block-puzzle/privacy/">Política de Privacidade</a></li><li><a href="/pt/block-puzzle/terms/">Termos de Uso</a></li><li><a href="/pt/support/#block-puzzle">Suporte</a></li></ul></div>
-<div class="card"><h3>Contato</h3><p><a href="mailto:support@docibala.com">support@docibala.com</a></p></div>
-</section>
+<section class="contact"><h2>Contato</h2><p><a class="btn" href="mailto:support@docibala.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>support@docibala.com</span></a></p></section>
 </main>
 
 <script src="/assets/hero.js" defer></script>
-<footer><div class="wrap"><p class="flinks"><strong>Doci Sky Archer</strong> · <a href="/pt/privacy/">Política de Privacidade</a> · <a href="/pt/terms/">Termos de Uso</a> · <a href="/pt/support/#faq">Suporte</a></p><p class="flinks"><strong>Fluffonia</strong> · <a href="/pt/block-puzzle/privacy/">Política de Privacidade</a> · <a href="/pt/block-puzzle/terms/">Termos de Uso</a> · <a href="/pt/support/#block-puzzle">Suporte</a></p><p class="flinks"><a href="/pt/cookies/">Política de Cookies</a></p><p>© 2026 Docibala Studio · Türkiye · <a href="mailto:support@docibala.com">support@docibala.com</a></p></div></footer>
+<script src="/assets/games.js" defer></script>
+<footer><div class="wrap"><p class="flinks"><strong>Doci Sky Archer</strong> · <a href="/pt/privacy/">Política de Privacidade</a> · <a href="/pt/terms/">Termos de Uso</a> · <a href="/pt/support/#faq">Suporte</a></p><p class="flinks"><strong>Fluffonia</strong> · <a href="/pt/block-puzzle/privacy/">Política de Privacidade</a> · <a href="/pt/block-puzzle/terms/">Termos de Uso</a> · <a href="/pt/support/#block-puzzle">Suporte</a></p><p class="flinks"><strong>Site</strong> · <a href="/pt/cookies/">Política de Cookies</a></p><p>© 2026 Docibala Studio · Türkiye · <a href="mailto:support@docibala.com">support@docibala.com</a></p></div></footer>
 </body>
 </html>
