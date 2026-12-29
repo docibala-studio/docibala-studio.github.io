@@ -77,6 +77,15 @@ h3{font-size:19px;margin:28px 0 6px;color:var(--text)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0!important}
 .s-doci{background:radial-gradient(circle at 25% 30%,#fff7d6 0%,transparent 45%),linear-gradient(160deg,#9bd8f6 0%,#cfeefc 60%,#eaf8ff 100%);color:#13202b}
 .s-doci .art img{width:100%;max-width:440px;height:auto;filter:drop-shadow(0 14px 22px rgba(0,30,60,.3))}
+.doci-fx{position:relative;width:100%;max-width:440px}
+.s-doci .art .doci-fx img{display:block;width:100%;max-width:none;height:auto}
+.doci-fx .fx{position:absolute;left:var(--x);top:var(--y);pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen}
+.doci-fx .halo{width:46%;height:76%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,179,0,.38),rgba(255,241,160,.12) 60%,transparent);animation:fxhalo 3.2s ease-in-out infinite}
+.doci-fx .sun{width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,250,215,.95) 0,rgba(255,241,160,.75) 18%,rgba(255,179,0,.45) 38%,transparent 66%);animation:fxsun 2.4s ease-in-out infinite}
+.doci-fx .st{width:7%;mix-blend-mode:normal;aspect-ratio:1;opacity:0;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z' fill='%23ffe680' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E");filter:drop-shadow(0 0 4px #ff9d00) drop-shadow(0 0 2px #ffb300);animation:fxstar 2.6s ease-in-out var(--d) infinite}
+@keyframes fxhalo{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes fxsun{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.82)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes fxstar{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}45%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(45deg)}70%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(90deg)}}
 .s-doci h3.game-logo img{max-width:360px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
 .s-doci .soon{background:#13202b;color:#fff}
 .s-doci .btn.ghost{color:#7a2a12}
@@ -94,7 +103,7 @@ h3{font-size:19px;margin:28px 0 6px;color:var(--text)}
 .contact{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:48px 0 72px;padding:28px 36px;border-radius:24px;background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line)}
 .contact h2{margin:0;font-size:24px;color:var(--text)}
 .contact p{margin:0}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rays,.logo-wrap,.logo-wrap img.logo,.logo-wrap::after{animation:none}.js-carousel .slide,.js-carousel .slide.on,.btn,.cbtn,.dot{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rays,.logo-wrap,.logo-wrap img.logo,.logo-wrap::after{animation:none}.js-carousel .slide,.js-carousel .slide.on,.btn,.cbtn,.dot{transition:none;transform:none}.doci-fx .fx{animation:none}.doci-fx .st{display:none}.doci-fx .sun{opacity:.85}}
 .game{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center;background:linear-gradient(180deg,#8fd0f3 0%,#cfeefc 100%);color:#13202b;border-radius:24px;padding:32px;margin:40px 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0 56px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
