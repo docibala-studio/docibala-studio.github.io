@@ -64,3 +64,36 @@
   if (!fromHash()) show(0);
   sync();
 })();
+
+/* Fluffonia kartı: oyunun 1.0 ana ekranındaki dört karakter, oyundaki gibi sallanır, etrafa bakar ve göz kırpar.
+   Yalnızca kart ekrandayken, o oyun seçiliyken ve sekme açıkken çalışır; "hareketi azalt" açıksa hiç oynamaz. */
+(function () {
+  var st = document.querySelector(".fl-stage");
+  if (!st || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var slide = st.closest(".slide"), seen = !("IntersectionObserver" in window);
+  var R = function (a, b) { return a + Math.random() * (b - a); };
+  function on() {
+    return seen && !document.hidden && (!slide || !document.querySelector(".js-carousel") || slide.classList.contains("on"));
+  }
+  function sync() { st.classList.toggle("go", on()); }
+  if (!seen) {
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }).observe(st);
+  }
+  document.addEventListener("visibilitychange", sync);
+  if (slide && "MutationObserver" in window) new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ["class"] });
+  sync();
+  var chars = st.querySelectorAll(".ch");
+  for (var k = 0; k < chars.length; k++) (function (c) {
+    var eyes = [].map.call(c.querySelectorAll("g[data-r]"), function (g) { return [g, g.getAttribute("data-r").split(" ").map(Number)]; });
+    function look() {
+      if (on()) {
+        var home = Math.random() < .4, u = Math.random(), v = Math.random();
+        eyes.forEach(function (e) { var r = e[1]; e[0].style.transform = home ? "" : "translate(" + (r[0] + (r[1] - r[0]) * u) + "px," + (r[2] + (r[3] - r[2]) * v) + "px)"; });
+      }
+      setTimeout(look, R(900, 3400));
+    }
+    function shut() { c.classList.add("shut"); setTimeout(function () { c.classList.remove("shut"); }, 130); }
+    function blink() { if (on()) { shut(); if (Math.random() < .2) setTimeout(shut, 290); } setTimeout(blink, R(1800, 6200)); }
+    setTimeout(look, R(600, 3000)); setTimeout(blink, R(500, 5000));
+  })(chars[k]);
+})();
