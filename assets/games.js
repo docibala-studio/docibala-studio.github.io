@@ -65,23 +65,3 @@
   sync();
 })();
 
-/* Fluffonia kartı: oyunun ana ekranından kaydedilmiş kısa döngü (sessiz). Yalnızca kart ekrandayken, o oyun seçiliyken
-   ve sekme açıkken oynar; "hareketi azalt" açıksa ya da JavaScript yoksa sadece ilk kare görünür. */
-(function () {
-  var v = document.querySelector(".fl-stage video");
-  if (!v || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var slide = v.closest(".slide"), seen = !("IntersectionObserver" in window), loaded = false;
-  function on() {
-    return seen && !document.hidden && (!slide || !document.querySelector(".js-carousel") || slide.classList.contains("on"));
-  }
-  function sync() {
-    if (on()) {
-      if (!loaded) { loaded = true; v.preload = "auto"; }
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    } else if (!v.paused) v.pause();
-  }
-  if (!seen) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }).observe(v);
-  document.addEventListener("visibilitychange", sync);
-  if (slide && "MutationObserver" in window) new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ["class"] });
-  sync();
-})();
