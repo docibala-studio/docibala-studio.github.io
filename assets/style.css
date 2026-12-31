@@ -91,7 +91,7 @@ h3{font-size:19px;margin:28px 0 6px;color:var(--text)}
 .s-doci .btn.ghost{color:#7a2a12}
 .s-fluff{background:radial-gradient(circle at 80% 10%,rgba(255,170,90,.35) 0%,transparent 40%),linear-gradient(160deg,#2a1752 0%,#4a2378 55%,#6b2f7a 100%);color:#f6eefe}
 .s-fluff .fl-stage{position:relative;width:100%;max-width:400px;aspect-ratio:1;overflow:hidden;border-radius:24px;box-shadow:0 20px 40px rgba(10,0,30,.5),0 0 0 1px rgba(255,255,255,.12);margin:0 auto}.fl-stage .fl-bg{display:block;width:100%;height:100%;object-fit:cover}
-.s-fluff h3.game-logo img{max-width:340px;filter:drop-shadow(0 8px 14px rgba(20,0,40,.5))}
+.s-doci .txt-logo{display:block;font-weight:900;line-height:.95;letter-spacing:-.02em;color:#123a6b;font-size:72px;text-shadow:0 3px 0 rgba(255,255,255,.7)}.s-doci .txt-logo span{display:block;font-size:30px;letter-spacing:.01em;color:#b4561a;margin-top:6px}@media (max-width:640px){.s-doci .txt-logo{font-size:56px}.s-doci .txt-logo span{font-size:24px}}.s-fluff h3.game-logo img{max-width:340px;filter:drop-shadow(0 8px 14px rgba(20,0,40,.5))}
 .s-fluff .soon{background:#fff3dc;color:#3a1a52}
 .s-fluff .btn.ghost{color:#fff3dc}
 .js-carousel .slides{grid-template-areas:"s";gap:0}
